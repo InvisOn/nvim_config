@@ -32,7 +32,6 @@ return {
 				end
 			end
 
-			local find_files = remember_prompt(builtin.find_files)
 			local live_grep = remember_prompt(builtin.live_grep)
 
 			vim.keymap.set("n", "<Leader>ff", function()

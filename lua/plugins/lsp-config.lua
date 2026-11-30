@@ -5,7 +5,7 @@ return {
 	},
 
 	{
-		"williamboman/mason-lspconfig.nvim",
+		"mason-org/mason-lspconfig.nvim",
 		opts = {},
 		dependencies = {
 			"mason-org/mason.nvim",
@@ -43,7 +43,6 @@ return {
 			-- shared by every server
 			vim.lsp.config("*", {
 				capabilities = capabilities,
-				flags = { allow_incremental_sync = true, debounce_text_changes = 150 },
 			})
 
 			-- Roc
@@ -94,11 +93,6 @@ return {
 				end,
 			}
 
-			-- TypeScript/JavaScript
-			vim.lsp.config.ts_ls = {
-				filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "js", "ojs" },
-			}
-
 			-- Enable all configured servers
 			-- (lean.nvim enables leanls itself)
 			vim.lsp.enable({ "clangd", "gleam", "julials", "pyright", "tinymist", "ts_ls", "roc_ls", "nushell" })
@@ -111,7 +105,6 @@ return {
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 				callback = function(ev)
-					vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
 					local opts = { buffer = ev.buf }
 
 					vim.keymap.set(
@@ -131,12 +124,6 @@ return {
 						"<leader>lD",
 						vim.lsp.buf.type_definition,
 						vim.tbl_extend("force", opts, { desc = "LSP go to type definition" })
-					)
-					vim.keymap.set(
-						"n",
-						"K",
-						vim.lsp.buf.hover,
-						vim.tbl_extend("force", opts, { desc = "LSP show hover" })
 					)
 					vim.keymap.set(
 						"i",

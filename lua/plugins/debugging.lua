@@ -3,27 +3,15 @@ return {
 	dependencies = {
 		"rcarriga/nvim-dap-ui",
 		"nvim-neotest/nvim-nio",
-		"jay-babu/mason-nvim-dap.nvim",
 		"theHamsta/nvim-dap-virtual-text",
 	},
 	config = function()
-		local mason_dap = require("mason-nvim-dap")
 		local dap = require("dap")
 		local ui = require("dapui")
 		local dap_virtual_text = require("nvim-dap-virtual-text")
 
 		-- Dap Virtual Text
 		dap_virtual_text.setup()
-
-		mason_dap.setup({
-			ensure_installed = { "dbg" },
-			automatic_installation = true,
-			handlers = {
-				function(config)
-					require("mason-nvim-dap").default_setup(config)
-				end,
-			},
-		})
 
 		-- Configurations
 		dap.configurations.c = {
@@ -72,8 +60,7 @@ return {
 		dap.adapters.gdb = {
 			type = "executable",
 			command = "gdb",
-			args = { "--eval-command", "set print pretty on" },
-			-- args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
+			args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
 		}
 
 		dap.listeners.before.attach.dapui_config = function()

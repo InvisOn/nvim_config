@@ -27,7 +27,7 @@ Personal Neovim config, written in Lua and managed with [lazy.nvim](https://gith
   - `f`: find
   - `q`: closing buffers
   - `t`: Telescope extras
-- Indentation is mixed: most files use tabs, but `git.lua` uses 4 spaces. Match the file you're editing.
+- Indentation is mixed: most files use tabs, but `git.lua` uses 4 spaces and `indent-blankline.lua`, `nvim-web-devicons.lua`, `reactive.lua` and `ftplugin/rust.lua` use 2 spaces. Match the file you're editing.
 - Formatting runs on save through conform.nvim and falls back to the LSP formatter.
 
 ## Checking changes

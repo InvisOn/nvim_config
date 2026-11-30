@@ -4,6 +4,7 @@ vim.g.maplocalleader = " "
 vim.api.nvim_set_keymap("t", "<ESC>", "<C-\\><C-n>", { noremap = true, desc = "Go to normal mode from terminal mode" })
 vim.api.nvim_set_keymap("n", "<leader>O", "z=", { noremap = true, desc = "Fix typo (extended)" })
 vim.api.nvim_set_keymap("n", "<leader>o", "1z=", { noremap = true, desc = "Fix typo" })
+vim.api.nvim_set_keymap("n", "<leader>d", ":noh<CR>", { noremap = true, desc = "Clear search" })
 
 -- jump between buffers
 vim.keymap.set("n", "<TAB>", ":bnext<CR>", { noremap = true, silent = true, desc = "Next buffer" })

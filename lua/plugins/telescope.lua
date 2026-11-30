@@ -36,11 +36,11 @@ return {
 			local live_grep = remember_prompt(builtin.live_grep)
 
 			vim.keymap.set("n", "<Leader>ff", function()
-				find_files({ hidden = false })
+				builtin.find_files({ hidden = false })
 			end, { desc = "Telescope: Find files" })
 
 			vim.keymap.set("n", "<Leader>fw", function()
-				find_files({ hidden = false, default_text = vim.fn.expand("<cword>") })
+				builtin.find_files({ hidden = false, default_text = vim.fn.expand("<cword>") })
 			end, { desc = "Telescope: Find files matching word under cursor" })
 
 			vim.keymap.set("n", "<Leader>gg", live_grep, { desc = "Telescope: Live grep" })
